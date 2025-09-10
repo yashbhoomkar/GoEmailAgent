@@ -2,8 +2,10 @@ package router
 
 import (
 	"net/http"
+	"os"
 
 	"github.com/yashbhoomkar/email-agent/internal/handlers"
+	"github.com/yashbhoomkar/email-agent/internal/store"
 	"go.mongodb.org/mongo-driver/mongo"
 )
 
@@ -12,11 +14,28 @@ func New(mongoClient *mongo.Client) *http.ServeMux {
 
 	h := handlers.New(mongoClient)
 
-	// Routes
+	// Core routes
 	mux.HandleFunc("GET /hello", handlers.Hello)
 	mux.HandleFunc("GET /health", handlers.Health)
 	mux.HandleFunc("GET /db/ping", h.DBPing)
+
+	if mongoClient != nil {
+		dbName := getenv("MONGO_DB", "email_agent")
+		colName := getenv("MONGO_OFFSET_COLLECTION", "settings")
+		offsetRepo := store.NewOffsetRepo(mongoClient, dbName, colName)
+		(&handlers.OffsetHandler{Repo: offsetRepo}).Register(mux)
+	}
+
+	mux.HandleFunc("GET /imap/ping", handlers.ImapPing)
+	
+	// Catch-all (keep last)
 	mux.HandleFunc("/", handlers.NotFound)
-	// Middlewares are applied in main.go.
 	return mux
+}
+
+func getenv(key, def string) string {
+	if v := os.Getenv(key); v != "" {
+		return v
+	}
+	return def
 }
