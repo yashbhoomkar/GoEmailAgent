@@ -1,4 +1,4 @@
-module github.com/yashbhoomkar/go-hello
+module github.com/yashbhoomkar/email-agent
 
 go 1.25.1
 

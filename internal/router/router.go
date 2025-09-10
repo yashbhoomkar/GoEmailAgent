@@ -3,7 +3,7 @@ package router
 import (
 	"net/http"
 
-	"github.com/yashbhoomkar/go-hello/internal/handlers"
+	"github.com/yashbhoomkar/email-agent/internal/handlers"
 	"go.mongodb.org/mongo-driver/mongo"
 )
 

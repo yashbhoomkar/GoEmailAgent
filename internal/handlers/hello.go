@@ -3,7 +3,7 @@ package handlers
 import (
 	"net/http"
 
-	"github.com/yashbhoomkar/go-hello/internal/logx"
+	"github.com/yashbhoomkar/email-agent/internal/logx"
 )
 
 type helloResp struct {

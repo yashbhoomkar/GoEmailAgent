@@ -10,10 +10,10 @@ import (
 	"time"
 
 	"github.com/joho/godotenv"
-	"github.com/yashbhoomkar/go-hello/internal/logx"
-	"github.com/yashbhoomkar/go-hello/internal/middleware"
-	"github.com/yashbhoomkar/go-hello/internal/mongox"
-	"github.com/yashbhoomkar/go-hello/internal/router"
+	"github.com/yashbhoomkar/email-agent/internal/logx"
+	"github.com/yashbhoomkar/email-agent/internal/middleware"
+	"github.com/yashbhoomkar/email-agent/internal/mongox"
+	"github.com/yashbhoomkar/email-agent/internal/router"
 	"go.mongodb.org/mongo-driver/mongo"
 )
 

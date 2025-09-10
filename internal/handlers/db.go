@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/yashbhoomkar/go-hello/internal/logx"
+	"github.com/yashbhoomkar/email-agent/internal/logx"
 	"go.mongodb.org/mongo-driver/mongo"
 )
 

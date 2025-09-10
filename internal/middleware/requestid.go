@@ -6,7 +6,7 @@ import (
 	"encoding/hex"
 	"net/http"
 
-	"github.com/yashbhoomkar/go-hello/internal/logx"
+	"github.com/yashbhoomkar/email-agent/internal/logx"
 	"log/slog"
 )
 

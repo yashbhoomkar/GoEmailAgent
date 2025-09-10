@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"runtime/debug"
 
-	"github.com/yashbhoomkar/go-hello/internal/logx"
+	"github.com/yashbhoomkar/email-agent/internal/logx"
 )
 
 func Recover(next http.Handler) http.Handler {
