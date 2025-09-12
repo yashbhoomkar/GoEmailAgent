@@ -26,8 +26,10 @@ func New(mongoClient *mongo.Client) *http.ServeMux {
 		(&handlers.OffsetHandler{Repo: offsetRepo}).Register(mux)
 	}
 
-	mux.HandleFunc("GET /imap/ping", handlers.ImapPing)
-	
+	mux.HandleFunc("GET /imap/messages", handlers.ImapMessages)
+	mux.HandleFunc("GET /imap/messages/full", handlers.ImapMessagesFull)
+	mux.HandleFunc("POST /smtp/send", handlers.SmtpSend)
+
 	// Catch-all (keep last)
 	mux.HandleFunc("/", handlers.NotFound)
 	return mux
