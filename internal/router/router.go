@@ -4,12 +4,13 @@ import (
 	"net/http"
 	"os"
 
+	"github.com/redis/go-redis/v9"
 	"github.com/yashbhoomkar/email-agent/internal/handlers"
 	"github.com/yashbhoomkar/email-agent/internal/store"
 	"go.mongodb.org/mongo-driver/mongo"
 )
 
-func New(mongoClient *mongo.Client) *http.ServeMux {
+func New(mongoClient *mongo.Client, redisClient *redis.Client) *http.ServeMux {
 	mux := http.NewServeMux()
 
 	h := handlers.New(mongoClient)
@@ -30,7 +31,10 @@ func New(mongoClient *mongo.Client) *http.ServeMux {
 	mux.HandleFunc("GET /imap/messages/full", handlers.ImapMessagesFull)
 	mux.HandleFunc("POST /smtp/send", handlers.SmtpSend)
 
-	// Catch-all (keep last)
+	if redisClient != nil {
+		(&handlers.RedisHandler{R: redisClient}).Register(mux)
+	}
+
 	mux.HandleFunc("/", handlers.NotFound)
 	return mux
 }
